@@ -1,0 +1,2547 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3F6FD">
+<title>MBTI 16 型人格测试 · 3 分钟看清你自己</title>
+<meta name="description" content="32 道题、3 分钟，测出你的 MBTI 人格类型。四个维度、完整报告、可保存的人格卡。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MBTI 16 型人格测试 · 3 分钟看清你自己">
+<meta property="og:description" content="32 道题、3 分钟，测出你的 MBTI 人格类型。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.92em' font-size='88'%3E%F0%9F%94%B7%3C/text%3E%3C/svg%3E">
+<style>
+/* ========== 基础 ========== */
+:root {
+  --bg: #EDF2FB;
+  --paper: #FFFFFF;
+  --ink: #141C2B;
+  --ink-2: #4A5670;
+  --muted: #78859C;
+  --line: rgba(30, 62, 120, 0.10);
+  --line-2: rgba(30, 62, 120, 0.16);
+  --accent: #2F7BFF;
+  --accent2: #6A5AF9;
+  --grad: linear-gradient(135deg, #2F7BFF 0%, #6A5AF9 100%);
+  --shadow: 0 10px 30px rgba(35, 68, 130, 0.10);
+  --shadow-lg: 0 18px 50px rgba(35, 68, 130, 0.16);
+  --r-lg: 26px;
+  --r-md: 18px;
+  --font: "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(880px 520px at 8% -8%, #D3E1FF 0%, rgba(211, 225, 255, 0) 62%),
+    radial-gradient(760px 520px at 108% -2%, #DEE5FF 0%, rgba(222, 229, 255, 0) 58%),
+    radial-gradient(720px 520px at 50% 108%, #CFE8FF 0%, rgba(207, 232, 255, 0) 62%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+button, input { font-family: inherit; }
+button { cursor: pointer; border: 0; background: none; color: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+.app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px calc(28px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+}
+
+.view { animation: rise 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes pop {
+  0% { transform: scale(0.97); opacity: 0.7; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ========== 首页 ========== */
+.brandbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--grad);
+  box-shadow: 0 0 0 4px rgba(47, 123, 255, 0.12);
+}
+
+.hero { padding: 26px 0 0; }
+.hero h1 {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.24;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lede {
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 300px;
+}
+
+/* 扇形人格卡 */
+.fan {
+  position: relative;
+  height: 186px;
+  margin: 20px 0 4px;
+}
+.fan-card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 128px;
+  height: 166px;
+  margin-left: -64px;
+  border-radius: 20px;
+  padding: 14px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 14px 30px rgba(28, 52, 102, 0.22);
+  transform-origin: 50% 120%;
+  animation: float 6s ease-in-out infinite;
+}
+.fan-card b { display: block; font-size: 22px; font-weight: 900; letter-spacing: 1px; line-height: 1.1; }
+.fan-card small { display: block; font-size: 11px; opacity: 0.9; margin-top: 3px; letter-spacing: 0.5px; }
+.fan-card span { font-size: 20px; }
+.fan-card:nth-child(1) { transform: translateX(-76px) rotate(-9deg); animation-delay: -1s; text-align: left; }
+.fan-card:nth-child(2) { transform: translateY(-6px); z-index: 2; text-align: center; }
+.fan-card:nth-child(3) { transform: translateX(76px) rotate(9deg); animation-delay: -2s; text-align: right; }
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+.meter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 22px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.meter i { width: 3px; height: 3px; border-radius: 50%; background: var(--line-2); }
+
+/* ========== 按钮 ========== */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 22px;
+  border-radius: 99px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
+}
+.btn:active { transform: scale(0.975); }
+.btn-primary {
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.30);
+}
+.btn-primary:disabled { opacity: 0.55; box-shadow: none; }
+.btn-ghost { color: var(--ink-2); font-size: 14px; font-weight: 600; min-height: 48px; }
+.btn-plain {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  min-height: 50px;
+  font-size: 15px;
+}
+
+/* 上次结果 */
+.recall {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--line);
+  text-align: left;
+  width: 100%;
+}
+.recall .swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.recall .txt { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.recall .txt b { display: block; font-size: 15px; color: var(--ink); font-weight: 700; }
+.recall .arrow { margin-left: auto; color: var(--muted); font-size: 18px; }
+
+.peek {
+  margin-top: 16px;
+  padding: 15px 16px 16px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+}
+.peek-t {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.peek-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.peek-chips span {
+  font-size: 12px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink-2);
+  box-shadow: 0 2px 6px rgba(35, 68, 130, 0.07);
+}
+
+.foot {
+  margin-top: 26px;
+  font-size: 11px;
+  line-height: 1.75;
+  color: var(--muted);
+  text-align: center;
+}
+.foot a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ========== 答题 ========== */
+.quiz {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom));
+  animation: none;
+}
+.quiz-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top)) 0 6px;
+}
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  font-size: 18px;
+  color: var(--ink-2);
+}
+.icon-btn:active { transform: scale(0.93); }
+.progress {
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(35, 68, 130, 0.10);
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: var(--grad);
+  transition: width 0.36s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 46px;
+  text-align: right;
+}
+
+.qwrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 0 14px;
+}
+.qindex {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.qtext {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.62;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  word-break: break-word;
+}
+
+/* ---- 数轴式选项 ---- */
+.axis { position: relative; padding: 2px 0 0; margin-top: 6px; }
+.axis-line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 16px;
+  height: 4px;
+  border-radius: 99px;
+  background: #E4EBF7;
+  overflow: hidden;
+}
+.axis-line i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: var(--grad);
+  transition: left 0.32s cubic-bezier(0.3, 0.8, 0.2, 1),
+              width 0.32s cubic-bezier(0.3, 0.8, 0.2, 1);
+}
+.axis-opts { display: flex; position: relative; }
+.ax {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0 2px;
+  background: none;
+  border: 0;
+  color: inherit;
+}
+.ax .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #C9D6EC;
+  box-sizing: border-box;
+  transition: transform 0.22s cubic-bezier(0.3, 1.5, 0.5, 1), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.ax:active .dot { transform: scale(0.88); }
+.ax .lb {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted);
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+  transition: color 0.2s;
+}
+.ax.on .dot {
+  border-color: #fff;
+  background: var(--grad);
+  transform: scale(1.28);
+  box-shadow: 0 0 0 4px rgba(47, 123, 255, 0.14), 0 6px 14px rgba(37, 99, 235, 0.32);
+}
+.ax.on .lb { color: var(--ink); font-weight: 700; }
+
+.axis-hint {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.axis-hint.on { color: #1B5FD9; font-weight: 600; }
+.axis-hint.dim { opacity: 0; }
+
+.quiz-err {
+  margin: 4px 0 0;
+  min-height: 18px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  color: #E5325B;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.quiz-err.show { opacity: 1; animation: shake 0.4s; }
+
+.quiz-actions { display: flex; gap: 10px; margin-top: 8px; }
+.nav-btn {
+  flex: 1;
+  height: 50px;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+  transition: transform 0.15s ease, background 0.2s, color 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+.nav-btn:active { transform: scale(0.98); }
+.nav-btn:disabled { opacity: 0.38; }
+.nav-btn.primary {
+  color: #fff;
+  background: var(--grad);
+  border-color: transparent;
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.26);
+}
+.nav-btn.primary.is-idle {
+  background: #E6EDF9;
+  color: #93A0B6;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ========== 计算中 ========== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  text-align: center;
+  gap: 22px;
+}
+.ring {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(47, 123, 255, 0), #2F7BFF, #6A5AF9, rgba(106, 90, 249, 0));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-txt { font-size: 15px; color: var(--ink-2); min-height: 22px; }
+.loading-sub { font-size: 12px; color: var(--muted); }
+
+/* ========== 结果 ========== */
+.res-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  padding: 24px 22px 20px;
+  color: #fff;
+  margin-top: 14px;
+  box-shadow: var(--shadow-lg);
+}
+.res-hero::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  right: -90px;
+  top: -110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+.res-hero::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  right: -40px;
+  bottom: -80px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+}
+.res-hero > * { position: relative; }
+.res-kicker {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  opacity: 0.85;
+  font-weight: 600;
+}
+.res-code {
+  margin: 10px 0 2px;
+  font-size: 54px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+.res-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 26px;
+  font-weight: 800;
+}
+.res-name .emoji { font-size: 22px; }
+.res-en { font-size: 12px; opacity: 0.7; letter-spacing: 0.12em; text-transform: uppercase; }
+.res-tag { margin-top: 6px; font-size: 14px; opacity: 0.92; }
+.res-quote {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 13px;
+  line-height: 1.75;
+  opacity: 0.94;
+}
+
+.card {
+  margin-top: 14px;
+  padding: 20px;
+  border-radius: var(--r-lg);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.card h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.card h3::before {
+  content: "";
+  width: 16px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--grad);
+}
+.card p { margin: 0; font-size: 14px; line-height: 1.85; color: var(--ink-2); }
+
+.sec-title {
+  margin: 26px 0 2px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* 四维 */
+.dims { padding: 8px 18px; }
+.dim { padding: 13px 0; border-bottom: 1px dashed var(--line); }
+.dim:last-child { border-bottom: 0; }
+.dim-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dim-h b { font-size: 13px; color: var(--ink); font-weight: 700; }
+.dim-track {
+  display: flex;
+  height: 9px;
+  margin: 10px 0 8px;
+  border-radius: 99px;
+  overflow: hidden;
+  background: #E9EFF9;
+}
+.dim-track .sa, .dim-track .sb {
+  transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: #EEF2FA;
+}
+.dim-track .sa.on, .dim-track .sb.on { background: var(--grad); }
+.dim-l { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.dim-l .on { color: var(--ink); font-weight: 700; }
+
+/* 列表 */
+.ticks { list-style: none; margin: 0; padding: 0; }
+.ticks li {
+  position: relative;
+  padding: 0 0 0 20px;
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.ticks li:last-child { margin-bottom: 0; }
+.ticks li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--grad);
+}
+.ticks.warn li::before { background: #F5A623; }
+.ticks.nums { counter-reset: n; }
+.ticks.nums li { padding-left: 32px; }
+.ticks.nums li::before {
+  counter-increment: n;
+  content: counter(n);
+  width: 20px;
+  height: 20px;
+  top: 2px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--grad);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgba(35, 68, 130, 0.07);
+  color: var(--ink-2);
+}
+.match-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  color: #fff;
+  text-align: left;
+  box-shadow: var(--shadow);
+}
+.match b { font-size: 15px; font-weight: 800; letter-spacing: 0.5px; }
+.match small { display: block; font-size: 11px; opacity: 0.85; }
+.match .emoji { font-size: 18px; }
+
+.quote-block {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(47, 123, 255, 0.07), rgba(106, 90, 249, 0.07));
+  border-left: 3px solid var(--accent);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+/* 锁定 */
+.lock-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 14px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+.lock-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 20px 0;
+  font-size: 15px;
+  font-weight: 800;
+}
+.lock-head .pill {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--grad);
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.lock-body {
+  padding: 12px 20px 20px;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-2);
+  filter: blur(5px);
+  opacity: 0.6;
+  user-select: none;
+  pointer-events: none;
+}
+.lock-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.85) 55%, #fff 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+.lock-cta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 99px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--grad);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
+}
+.lock-cta:active { transform: scale(0.98); }
+
+.actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+.actions .row { display: flex; gap: 10px; }
+.actions .row > * { flex: 1; }
+
+/* ========== 图鉴 ========== */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(16px + env(safe-area-inset-top)) 0 8px;
+}
+.page-head h2 { margin: 0; font-size: 22px; font-weight: 800; }
+.tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.tcard {
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  text-align: left;
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.15s;
+}
+.tcard:active { transform: scale(0.98); }
+.tcard .code { font-size: 20px; font-weight: 900; letter-spacing: 1px; }
+.tcard .nm { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tcard .tg {
+  font-size: 11px;
+  color: var(--ink-2);
+  margin-top: 6px;
+  line-height: 1.5;
+  opacity: 0.75;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tcard .bar { position: absolute; inset: 0 0 auto 0; height: 5px; }
+.tcard .em { position: absolute; right: 10px; top: 8px; font-size: 18px; opacity: 0.9; }
+
+/* ========== 弹层 ========== */
+.mask {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(12, 24, 44, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: fade 0.22s ease both;
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg);
+  border-radius: 26px 26px 0 0;
+  padding: 10px 20px calc(22px + env(safe-area-inset-bottom));
+  animation: up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+@keyframes up { from { transform: translateY(60px); opacity: 0.6; } to { transform: none; opacity: 1; } }
+.sheet-grab {
+  width: 38px;
+  height: 4px;
+  border-radius: 99px;
+  background: var(--line-2);
+  margin: 4px auto 16px;
+}
+.sheet h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; }
+.sheet .sub { margin: 0 0 16px; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px dashed rgba(47, 123, 255, 0.4);
+}
+.price-row .num { font-size: 28px; font-weight: 900; color: #1B4FD8; letter-spacing: -0.5px; }
+.price-row .num small { font-size: 14px; font-weight: 700; }
+.price-row .txt { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.code-input {
+  width: 100%;
+  height: 54px;
+  padding: 0 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  background: #fff;
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.code-input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(47, 123, 255, 0.12); }
+.code-input.bad { border-color: #E5325B; animation: shake 0.4s; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+.err { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: #E5325B; text-align: center; }
+
+.poster-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.poster-img {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  display: block;
+  background: rgba(35, 68, 130, 0.10);
+  object-fit: cover;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(34px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 80;
+  max-width: 80vw;
+  padding: 11px 18px;
+  border-radius: 99px;
+  background: rgba(16, 28, 48, 0.92);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  animation: toastIn 0.24s ease both;
+}
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+@media (min-width: 560px) {
+  .app { padding-top: 8px; }
+  .hero h1 { font-size: 40px; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ 首页 ============ -->
+  <section id="v-home" class="view">
+    <div class="brandbar">
+      <span class="brand-dot"></span>
+      <span>MBTI · 16 型人格</span>
+    </div>
+
+    <div class="hero">
+      <h1>你是哪一种<br><em>人格</em>？</h1>
+      <p class="lede">32 道题，3 分钟。看看你的大脑默认怎么运转，也看看你为什么总是这样想。</p>
+
+      <div class="fan" aria-hidden="true">
+        <div class="fan-card" id="fan1"></div>
+        <div class="fan-card" id="fan2"></div>
+        <div class="fan-card" id="fan3"></div>
+      </div>
+    </div>
+
+    <div class="meter">
+      <span>32 道题</span><i></i><span>约 3 分钟</span><i></i><span>16 种人格</span>
+    </div>
+
+    <button class="btn btn-primary" id="startBtn" type="button">开始测试</button>
+    <div id="recallBox" hidden></div>
+
+    <button class="btn btn-ghost" id="typesBtn" type="button">先看看 16 种人格 ›</button>
+
+    <div class="peek">
+      <p class="peek-t">完整报告包含</p>
+      <div class="peek-chips">
+        <span>性格速写</span><span>三个核心特质</span><span>你的优势</span>
+        <span>容易踩的坑</span><span>恋爱与社交</span><span>职场与学习</span>
+        <span>合拍类型</span><span>成长建议</span>
+      </div>
+    </div>
+
+    <p class="foot">
+      本测试为趣味人格测试，基于 MBTI 理论改编，结果仅供参考，不构成心理诊断。<br>
+      © <span data-brand>人格地图</span>
+    </p>
+  </section>
+
+  <!-- ============ 答题 ============ -->
+  <section id="v-quiz" class="view quiz" hidden>
+    <div class="quiz-top">
+      <button class="icon-btn" id="quizExit" type="button" aria-label="退出测试">×</button>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="count" id="count">1 / 32</div>
+    </div>
+
+    <div class="qwrap">
+      <div class="qindex" id="qIndex">QUESTION 01</div>
+      <h2 class="qtext" id="qText" aria-live="polite"></h2>
+    </div>
+
+    <div class="axis">
+      <div class="axis-line"><i id="axisFill"></i></div>
+      <div class="axis-opts" id="opts" role="radiogroup" aria-label="选择一个程度"></div>
+    </div>
+    <p class="axis-hint" id="axisHint">点一下数轴，选出你的程度</p>
+    <p class="quiz-err" id="quizErr" role="alert"></p>
+
+    <div class="quiz-actions">
+      <button class="nav-btn" id="prevBtn" type="button">上一题</button>
+      <button class="nav-btn primary is-idle" id="nextBtn" type="button" aria-disabled="true">下一题</button>
+    </div>
+  </section>
+
+  <!-- ============ 计算中 ============ -->
+  <section id="v-loading" class="view loading" hidden>
+    <div class="ring"></div>
+    <div class="loading-txt" id="loadingTxt" aria-live="polite">正在计算…</div>
+    <div class="loading-sub">四个维度 × 16 种人格</div>
+  </section>
+
+  <!-- ============ 结果 ============ -->
+  <section id="v-result" class="view" hidden>
+    <div id="resultRoot"></div>
+  </section>
+
+  <!-- ============ 图鉴 ============ -->
+  <section id="v-types" class="view" hidden>
+    <div class="page-head">
+      <button class="icon-btn" id="typesBack" type="button" aria-label="返回">‹</button>
+      <h2>16 型人格图鉴</h2>
+    </div>
+    <div class="tgrid" id="typesGrid"></div>
+    <p class="foot">找到最像自己的那一型点开看看，有时候比测试还准。</p>
+  </section>
+
+  <!-- ============ 单个人格 ============ -->
+  <section id="v-type" class="view" hidden>
+    <div id="typeRoot"></div>
+  </section>
+
+</div>
+
+<script>
+/* ============================================================
+   全站配置：改这一份就够了（改完保存、刷新页面生效）
+   ============================================================ */
+window.MBTI_CONFIG = {
+  brand: '人格地图',            // 品牌名：出现在页脚和海报左下角
+  handle: '@人格地图',           // 小红书账号：出现在海报右下角
+  unlockMode: 'free',          // 'free' = 完整报告直接解锁；'code' = 需解锁码（备用）
+  price: '9.9',                // 完整报告价格（仅用于展示）
+  secret: 'renge-ditu-2026',    // 解锁码密钥：改动后旧码全部作废，需重新生成
+  buyHint: '在小红书搜索「人格地图」，拍下后会自动发送解锁码',
+  total: 32                    // 题目数量（与 data.js 保持一致）
+};
+
+</script>
+<script>
+/* 题库与维度定义 —— 改题目只改这里，不需要动逻辑 */
+(function () {
+  'use strict';
+
+  // 四个维度：a 是正向字母，b 是反向字母
+  window.MBTI_AXES = [
+    {
+      key: 'EI', a: 'E', b: 'I',
+      aName: '外向', bName: '内向',
+      aDesc: '从人群和互动里充电', bDesc: '从独处和内在世界充电',
+      aTag: '先说出来，再想明白', bTag: '先想明白，再开口'
+    },
+    {
+      key: 'SN', a: 'S', b: 'N',
+      aName: '实感', bName: '直觉',
+      aDesc: '相信看见的事实和经验', bDesc: '相信联想、可能性和意义',
+      aTag: '把眼前的事做扎实', bTag: '总在问「还能怎样」'
+    },
+    {
+      key: 'TF', a: 'T', b: 'F',
+      aName: '思考', bName: '情感',
+      aDesc: '先讲逻辑对不对', bDesc: '先讲感受好不好',
+      aTag: '对事不对人', bTag: '先接住情绪再谈事'
+    },
+    {
+      key: 'JP', a: 'J', b: 'P',
+      aName: '判断', bName: '感知',
+      aDesc: '先计划，再行动', bDesc: '边走边看，留白最重要',
+      aTag: '事情定了才安心', bTag: '变数才让人兴奋'
+    }
+  ];
+
+  /*
+    题目结构：{ id, dim, dir, text }
+    dim 对应上面的 key；dir = 1 表示「同意」偏 a 字母，-1 表示「同意」偏 b 字母。
+    每题 5 档：非常不同意 / 不同意 / 说不好 / 同意 / 非常同意
+    共 32 题，每个维度 8 题，正反向各 4 题。
+  */
+  window.MBTI_QUESTIONS = [
+    { id: 1,  dim: 'EI', dir:  1, text: '和一群人待在一起聊得开心时，我会越聊越有精神。' },
+    { id: 2,  dim: 'SN', dir:  1, text: '比起背后的可能性，我更容易注意到眼前的具体细节。' },
+    { id: 3,  dim: 'TF', dir:  1, text: '做决定时，我会先把事实和逻辑摆清楚，再考虑大家的感受。' },
+    { id: 4,  dim: 'JP', dir:  1, text: '出门旅行前，我一定要把行程和住宿都安排妥当。' },
+
+    { id: 5,  dim: 'EI', dir: -1, text: '社交结束之后，我需要一个人待一会儿才能恢复能量。' },
+    { id: 6,  dim: 'SN', dir: -1, text: '听别人说话时，我常常联想到很远的、看似不相关的事情。' },
+    { id: 7,  dim: 'TF', dir: -1, text: '朋友难过时，我会先接住他的情绪，而不是先分析问题出在哪。' },
+    { id: 8,  dim: 'JP', dir: -1, text: '我喜欢保留选择的余地，事情太早定死会让我不自在。' },
+
+    { id: 9,  dim: 'EI', dir:  1, text: '开会或讨论时，我习惯先把想法说出来，边说边理清。' },
+    { id: 10, dim: 'SN', dir:  1, text: '比起理论推演，我更相信亲身经历过的东西。' },
+    { id: 11, dim: 'TF', dir:  1, text: '如果对方做得不对，我会直接指出来，即使他会不太舒服。' },
+    { id: 12, dim: 'JP', dir:  1, text: '待办清单上还有没做完的事，我会一直惦记着。' },
+
+    { id: 13, dim: 'EI', dir: -1, text: '刚到陌生场合时，我通常先观察，等有把握了再开口。' },
+    { id: 14, dim: 'SN', dir: -1, text: '比起「怎么做」，我更关心「为什么」和「还能怎样」。' },
+    { id: 15, dim: 'TF', dir: -1, text: '说话前我会想一下：这句话会不会让对方难受。' },
+    { id: 16, dim: 'JP', dir: -1, text: '计划突然被打乱时，我反而觉得有点刺激。' },
+
+    { id: 17, dim: 'EI', dir:  1, text: '我喜欢同时和很多人保持联系，消息多一点也不会觉得累。' },
+    { id: 18, dim: 'SN', dir:  1, text: '复述一件事时，我会尽量把时间、地点、原话都还原准确。' },
+    { id: 19, dim: 'TF', dir:  1, text: '争论的时候，我更在意谁的道理站得住脚，而不是谁更难受。' },
+    { id: 20, dim: 'JP', dir:  1, text: '我的物品和文件都有固定的位置，用完会放回去。' },
+
+    { id: 21, dim: 'EI', dir: -1, text: '周末比起出门社交，我更想待在自己的小空间里做喜欢的事。' },
+    { id: 22, dim: 'SN', dir: -1, text: '我经常在脑子里预演未来的各种场景，甚至有点上瘾。' },
+    { id: 23, dim: 'TF', dir: -1, text: '团队气氛不对时，我比进度落后更难受。' },
+    { id: 24, dim: 'JP', dir: -1, text: '我常常同时开始好几件事，然后慢慢收尾。' },
+
+    { id: 25, dim: 'EI', dir:  1, text: '遇到烦心事，我更愿意找人说一说，而不是自己消化。' },
+    { id: 26, dim: 'SN', dir:  1, text: '学习新东西时，我更喜欢有明确步骤和例子的讲法。' },
+    { id: 27, dim: 'TF', dir:  1, text: '评价一件事时，我会尽量保持客观，不掺进个人喜好。' },
+    { id: 28, dim: 'JP', dir:  1, text: '比起「都行随便」，我更喜欢把安排提前说清楚。' },
+
+    { id: 29, dim: 'EI', dir: -1, text: '电话响起来的时候，我有时会先犹豫一下要不要接。' },
+    { id: 30, dim: 'SN', dir: -1, text: '我喜欢把不相关的事物串起来，找到隐藏的规律。' },
+    { id: 31, dim: 'TF', dir: -1, text: '我很容易被他人的情绪影响，别人不开心我也跟着低落。' },
+    { id: 32, dim: 'JP', dir: -1, text: '我经常要等到截止日期临近，才真正进入状态。' }
+  ];
+
+  window.MBTI_SCALE = ['非常不同意', '不同意', '说不好', '同意', '非常同意'];
+})();
+
+</script>
+<script>
+/* 16 型人格文案库。想改文案，只改这里。
+   字段：name 中文名 / en 英文名 / emoji / group 分组 / accent 主色
+        tag 一句话标签 / quote 金句 / summary 性格速写
+        traits 3 个特质 / strengths 4 个优势 / blind 3 个盲点
+        love 恋爱社交 / work 职场学习 / match 合拍类型 / grow 2 条成长建议 / kw 关键词
+*/
+window.MBTI_TYPES = {
+
+  INTJ: {
+    name: '建筑师', en: 'Architect', emoji: '🏛️', group: '分析家',
+    accent: ['#312E81', '#5F5CD6'],
+    tag: '把未来拆成图纸的人',
+    quote: '「我不是不合群，我只是把社交开成了省电模式。」',
+    summary: '你脑子里常年开着一张「几年后」的地图：目标、路径、风险、退路，一条条标得清清楚楚。别人看你像在发呆，其实你在跑模拟。你不太解释自己，因为解释本身就很消耗。',
+    traits: [
+      '先想清楚再动手，讨厌被临时通知打乱节奏',
+      '对「为什么」的追问近乎固执，不吃「一直都这样」这一套',
+      '一个人待着不是孤僻，是给大脑清缓存'
+    ],
+    strengths: [
+      '长期规划能力：能把一团乱麻抽出清楚的结构',
+      '独立判断：不容易被气氛和情绪带着走',
+      '对低效和废话过敏，推事情推得很快',
+      '学新领域时抓本质很准，上手比多数人快'
+    ],
+    blind: [
+      '容易把「我觉得合理」当成「所有人都该懂」',
+      '情绪表达太少，关心常被误读成冷漠',
+      '计划被打乱时，你的火气比你以为的大'
+    ],
+    love: '不擅长甜言蜜语，但会用「帮你把问题解决掉」来表达在意。你需要一个听得懂你沉默、也不逼你热闹的人。',
+    work: '适合有自主权、能看见长期结果的位置。你不怕累，怕的是被无效流程消耗。',
+    match: ['ENFP', 'ENTP'],
+    grow: [
+      '把「我没事」换成「我需要一点时间」，关系会松很多',
+      '允许 20% 的计划外，惊喜通常长在那里'
+    ],
+    kw: ['理性', '长期主义', '独处', '掌控感']
+  },
+
+  INTP: {
+    name: '逻辑学家', en: 'Logician', emoji: '🧩', group: '分析家',
+    accent: ['#3730A3', '#6E6DE0'],
+    tag: '对标准答案天生过敏',
+    quote: '「我有很多想法，只是还没决定先做哪一个。」',
+    summary: '任何结论你都要在脑子里重跑一遍才肯接受。你享受把问题拆到底层的快感，也常常停在「再想想」这一步——不是懒，是觉得还没想完就动手太粗糙了。',
+    traits: [
+      '好奇心驱动，兴趣切换比谁都快',
+      '收藏夹里躺着十几个「以后一定看完」',
+      '讨厌被规定怎么想，更讨厌被要求怎么感受'
+    ],
+    strengths: [
+      '抽象思维强，能一眼看出逻辑漏洞',
+      '不迷信权威，敢问一句「凭什么」',
+      '面对复杂问题沉得住气，不慌',
+      '自学能力惊人，缺什么就补什么'
+    ],
+    blind: [
+      '想得多做得少，容易停在方案阶段',
+      '说话太直，经常没意识到已经把人得罪了',
+      '生活琐事（回消息、交账单）能拖就拖'
+    ],
+    love: '感情里慢热又笨拙，但一旦认定，忠诚度极高。你需要一个不催你表态、能陪你聊到凌晨的人。',
+    work: '研究型、创造型、能自己安排节奏的工作最舒服。被会议和打卡包围会迅速枯萎。',
+    match: ['ENFJ', 'ENTJ'],
+    grow: [
+      '给想法设一个「48 小时内做个最小版」的期限',
+      '情绪不是待修的 bug，先接住，再分析'
+    ],
+    kw: ['好奇', '独立', '脑洞', '拖延']
+  },
+
+  ENTJ: {
+    name: '指挥官', en: 'Commander', emoji: '⚔️', group: '分析家',
+    accent: ['#1E3A8A', '#3F6FD8'],
+    tag: '走到哪都想把事做成',
+    quote: '「不是我要管，是这事总得有人管。」',
+    summary: '你天生对「效率」有雷达：哪里卡住、谁在拖、怎么绕过去，一眼就能看出来。你不怕做决定，也不怕承担后果，怕的是没人拍板、事情一直悬着。',
+    traits: [
+      '目标感极强，习惯把模糊的事变成可执行的清单',
+      '说话直接，不绕弯子，也不爱听废话',
+      '对「差不多就行」零容忍'
+    ],
+    strengths: [
+      '决断力强，关键时刻敢拍板',
+      '组织与统筹能力，能把一队人带起来',
+      '抗压，越乱越清醒',
+      '学得快，也敢直接上手'
+    ],
+    blind: [
+      '强势容易压住别人，团队不敢说真话',
+      '把「效率」当唯一标准，忽略了人的感受',
+      '停不下来，休息时脑子里也在过工作'
+    ],
+    love: '爱一个人就会替他把路铺好，但有时对方只想被抱一下，不是被安排。学会说「你辛苦了」，比给方案更管用。',
+    work: '管理、创业、项目负责人的位置是你的主场。你更适合定规则，而不是执行别人的规则。',
+    match: ['INTP', 'INFP'],
+    grow: [
+      '每周留一段「不做任何决定」的时间',
+      '问「你怎么想」，然后真的等对方说完'
+    ],
+    kw: ['目标感', '决断', '掌控', '效率']
+  },
+
+  ENTP: {
+    name: '辩论家', en: 'Debater', emoji: '💡', group: '分析家',
+    accent: ['#4C1D95', '#7C4EE0'],
+    tag: '靠抬杠把天聊活的人',
+    quote: '「我不是反对你，我只是想看看这个说法经不经得起推敲。」',
+    summary: '你的脑子像开了二十个标签页，随时能从一个话题跳到另一个。你喜欢辩论、喜欢新点子，也很擅长在别人卡住的时候找到那个「换个角度」的出口。',
+    traits: [
+      '点子多，落地少',
+      '喜欢挑战共识，越被说服不了越来劲',
+      '讨厌重复和流程，喜欢从零开始'
+    ],
+    strengths: [
+      '反应快，临场应变是天赋',
+      '创意密度高，能跳出框架想问题',
+      '说服力强，很会把人讲明白',
+      '不怕冲突，敢试错'
+    ],
+    blind: [
+      '开始的事比完成的多',
+      '说话爱抬杠，容易在小事上赢、在重要的事上输',
+      '对细节和收尾没耐心'
+    ],
+    love: '恋爱对你是持续的智力游戏，最怕无聊。你需要一个接得住你梗、也敢反驳你的人。',
+    work: '适合需要创意和破局的位置：策划、增长、咨询、创业。重复性工作会让你窒息。',
+    match: ['INFJ', 'INTJ'],
+    grow: [
+      '每次只想三个点子，然后挑一个做完',
+      '抬杠前先问自己：我是想赢，还是想解决问题'
+    ],
+    kw: ['脑洞', '辩论', '灵活', '三分钟热度']
+  },
+
+  INFJ: {
+    name: '提倡者', en: 'Advocate', emoji: '🌙', group: '外交家',
+    accent: ['#0C4A6E', '#14738F'],
+    tag: '安静地看穿所有人',
+    quote: '「我什么都懂，只是不说。」',
+    summary: '你对人的情绪有天生的雷达，常常别人还没开口，你已经感觉到不对劲。你温和、克制，心里却有一套非常坚定的价值观——平时不争，一旦碰到边界就寸步不让。',
+    traits: [
+      '共情力强，能接住别人说不出口的那部分',
+      '表面随和，内心极有主见',
+      '需要一个不被打扰的空间来消化世界'
+    ],
+    strengths: [
+      '洞察人心，能看见别人自己都没意识到的动机',
+      '有理想，也愿意为理想长期投入',
+      '文字与表达细腻，很容易打动人',
+      '对关系认真，值得被托付'
+    ],
+    blind: [
+      '想太多，容易内耗',
+      '习惯照顾别人，却很少说自己的需要',
+      '理想主义，现实落差大时会失望得很深'
+    ],
+    love: '你要的不是热闹，是「被真正看见」。一旦投入就很深，但也容易在关系里过度付出。',
+    work: '适合有意义的、能帮到人的工作：心理、教育、内容、公益、设计。纯利益驱动的环境会消耗你。',
+    match: ['ENTP', 'ENFP'],
+    grow: [
+      '把「我没事」改成「我其实有点难受」',
+      '每天留 30 分钟，只属于自己的时间'
+    ],
+    kw: ['共情', '理想主义', '内耗', '洞察']
+  },
+
+  INFP: {
+    name: '调停者', en: 'Mediator', emoji: '🌿', group: '外交家',
+    accent: ['#155E75', '#1E7F9C'],
+    tag: '心里住着一整个宇宙',
+    quote: '「我可以接受世界不完美，但我不会放弃自己相信的东西。」',
+    summary: '你柔软、敏感，对美和不公有超常的感知力。你不喜欢争抢，但内心有一条非常清晰的线：什么可以做，什么绝对不行。你的世界很丰富，只是不轻易对外开放。',
+    traits: [
+      '情绪细腻，容易被一首歌、一句话击中',
+      '有强烈的价值观，不为利益妥协',
+      '需要独处来整理内心'
+    ],
+    strengths: [
+      '共情与想象力兼具，天生适合创作',
+      '真诚，不装，很容易让人信任',
+      '有韧性，认定的事能坚持很久',
+      '对美和细节敏感，能看见别人忽略的东西'
+    ],
+    blind: [
+      '想得多说得少，容易憋出内伤',
+      '不擅长冲突，常常委屈自己',
+      '拖延和自我怀疑会反复出现'
+    ],
+    love: '你渴望被理解，而不是被安排。对方不需要多厉害，但必须尊重你的内心世界。',
+    work: '创作、文字、设计、教育、心理这类能表达自我的工作最合适。强 KPI、强竞争的环境会让你想逃。',
+    match: ['ENFJ', 'ENTJ'],
+    grow: [
+      '把感受写下来，比憋着更省力',
+      '允许自己「做得不完美」'
+    ],
+    kw: ['敏感', '真诚', '理想', '慢热']
+  },
+
+  ENFJ: {
+    name: '主人公', en: 'Protagonist', emoji: '🔥', group: '外交家',
+    accent: ['#0E7490', '#17879F'],
+    tag: '天生的氛围制造者',
+    quote: '「大家都舒服了，我才算舒服。」',
+    summary: '你有一种让人放松的能力：记得住别人的喜好，接得住冷场，也愿意先低头。你把「关系」当成一件要认真经营的事，常常比当事人还上心。',
+    traits: [
+      '共情力强，能敏锐察觉气氛变化',
+      '习惯照顾别人，把自己放最后',
+      '对认可有需求，被辜负会很难过'
+    ],
+    strengths: [
+      '感染力强，能带动一群人',
+      '会倾听，也懂得怎么给人力量',
+      '组织与协调能力好',
+      '责任心强，答应的事一定做到'
+    ],
+    blind: [
+      '过度付出，容易累到情绪崩',
+      '太在意别人的评价',
+      '不太会拒绝，边界感偏弱'
+    ],
+    love: '你在感情里是付出型，会记住所有细节。但要小心：一直照顾对方，会让对方忘了你也需要被照顾。',
+    work: '教育、HR、运营、主持、团队管理都很适合。你能让一群人相信同一件事。',
+    match: ['INFP', 'ISFP'],
+    grow: [
+      '练习说「这次我帮不了」',
+      '每周做一件只为自己开心的事'
+    ],
+    kw: ['共情', '热烈', '责任感', '讨好']
+  },
+
+  ENFP: {
+    name: '竞选者', en: 'Campaigner', emoji: '🎈', group: '外交家',
+    accent: ['#12658A', '#2296AE'],
+    tag: '走到哪儿都能点亮一盏灯',
+    quote: '「我不是三分钟热度，我是同时对十件事充满热情。」',
+    summary: '你热情、好奇、脑洞大，对人和世界都保持着一种孩子气的新鲜感。你很容易和人熟起来，也很容易对重复的生活感到窒息。',
+    traits: [
+      '热情外放，能迅速拉近距离',
+      '兴趣广泛，什么都想试试',
+      '讨厌被框住，喜欢即兴'
+    ],
+    strengths: [
+      '感染力强，能点燃整个场子',
+      '创意多，联想能力强',
+      '共情好，朋友都愿意找你聊',
+      '适应力强，不怕变化'
+    ],
+    blind: [
+      '三分钟热度，开头猛、后面散',
+      '情绪起伏大，容易被小事影响',
+      '计划性弱，deadline 前才爆发'
+    ],
+    love: '你要的是心动和共鸣，最怕关系变成例行公事。你需要一个既能陪你疯、也能接住你低落的人。',
+    work: '创意、内容、市场、销售、教育这类「和人打交道又要点子」的工作最合适。',
+    match: ['INTJ', 'INFJ'],
+    grow: [
+      '一次只专注一件事，做完再开下一个',
+      '给情绪留出口，别等到崩了才说'
+    ],
+    kw: ['热情', '脑洞', '自由', '三分钟热度']
+  },
+
+  ISTJ: {
+    name: '物流师', en: 'Logistician', emoji: '📋', group: '守护者',
+    accent: ['#1B3A6B', '#3A70C4'],
+    tag: '把每件事放回它该在的位置',
+    quote: '「答应了的事，我会做完；做不完，我不会答应。」',
+    summary: '你不太说漂亮话，但你说过的事基本都会兑现。你相信秩序、规则和积累，讨厌临时变卦和「差不多」。别人觉得你保守，其实你只是知道：靠得住，比说得好听难多了。',
+    traits: [
+      '承诺的事一定做到，最讨厌放鸽子',
+      '喜欢确定性和清晰的流程，讨厌临时变卦',
+      '不轻易表态，但说了就算数'
+    ],
+    strengths: [
+      '执行力极强，交代的事不用盯着',
+      '责任感重，关键时刻最靠得住',
+      '记性好，细节很少出错',
+      '情绪稳定，场面再乱也不慌'
+    ],
+    blind: [
+      '太依赖经验，对没试过的方法本能抵触',
+      '不太会表达感情，容易被觉得冷',
+      '对「不守规矩的人」容忍度很低'
+    ],
+    love: '你不会说情话，但会记得对方不吃香菜、会把伞往对方那边倾斜。你需要一个欣赏这种笨拙可靠的人。',
+    work: '财务、法务、行政、工程、运营——需要严谨和稳定的位置。你讨厌的从来不是辛苦，是混乱。',
+    match: ['ESFP', 'ESTP'],
+    grow: [
+      '允许别人用不同的方式把事做成',
+      '偶尔说一句「我挺在乎你的」，效果比做十件事都好'
+    ],
+    kw: ['靠谱', '秩序', '责任感', '保守']
+  },
+
+  ISFJ: {
+    name: '守卫者', en: 'Defender', emoji: '🫖', group: '守护者',
+    accent: ['#23507F', '#4A85C0'],
+    tag: '你在，别人才安心',
+    quote: '「我不太会表达，但我都记得。」',
+    summary: '你是那种会默默记住所有人喜好的类型：谁不吃辣、谁怕冷、谁最近心情不好。你不太争，也不太邀功，但一个团队少了你，会慢慢开始乱。',
+    traits: [
+      '细节记忆超强，别人的喜好你都记着',
+      '习惯先照顾别人，把自己排最后',
+      '不喜欢冲突，宁愿自己让一步'
+    ],
+    strengths: [
+      '责任心与耐心都极强',
+      '观察细致，总能提前发现隐患',
+      '温暖可靠，是身边人的情绪锚点',
+      '执行力稳，交给你的事不会掉链子'
+    ],
+    blind: [
+      '太会忍，委屈攒够了才一次性爆发',
+      '不擅长拒绝，容易被当成理所当然',
+      '过度担心还没发生的事'
+    ],
+    love: '你的爱很具体：一碗热汤、一句「我记得」。但别把「我不说你也该懂」当默契，偶尔把需要讲出来。',
+    work: '教育、医护、行政、客服、人力——能照顾到人的位置。稳定的团队比天天 battle 的环境更适合你。',
+    match: ['ESTP', 'ESFP'],
+    grow: [
+      '学会说「我也需要帮忙」',
+      '别把别人的情绪都算成自己的责任'
+    ],
+    kw: ['温柔', '细心', '付出', '隐忍']
+  },
+
+  ESTJ: {
+    name: '总经理', en: 'Executive', emoji: '🗂️', group: '守护者',
+    accent: ['#12305C', '#2A5CA5'],
+    tag: '规矩立起来，事才跑得动',
+    quote: '「先把流程定好，别到时候又乱。」',
+    summary: '你天生适合管事：谁负责什么、什么时候交、出了问题找谁，你心里有一张清清楚楚的表。你不喜欢含糊，也不喜欢「再看看」，你要的是现在就把事定下来。',
+    traits: [
+      '组织力强，喜欢把混乱变成秩序',
+      '说话直接，效率优先',
+      '对不守时、不守约的人零容忍'
+    ],
+    strengths: [
+      '执行力与统筹力双强',
+      '敢担责任，也敢管人',
+      '判断务实，不空谈',
+      '抗压，场面越乱越稳'
+    ],
+    blind: [
+      '控制欲强，容易替别人做决定',
+      '说话太硬，伤人而不自知',
+      '对新方法接受慢，容易错过变化'
+    ],
+    love: '你表达爱的方式是「把生活安排妥当」。但对方想要的可能是陪伴，不是又一张待办清单。',
+    work: '管理、运营、销售、项目——需要立规矩、带队伍的位置。你是那种能把烂摊子收拾干净的人。',
+    match: ['ISFP', 'ISTP'],
+    grow: [
+      '多问一句「你觉得呢」，少说一句「就这样」',
+      '允许别人用慢一点的方式把事做完'
+    ],
+    kw: ['秩序', '执行力', '直接', '控制']
+  },
+
+  ESFJ: {
+    name: '执政官', en: 'Consul', emoji: '🎀', group: '守护者',
+    accent: ['#1A4F8A', '#3E7CBC'],
+    tag: '你的热情是别人的暖气',
+    quote: '「你吃了吗？」是我最认真的关心。',
+    summary: '你在意关系，也在意体面。你记得每个人的生日，会主动组局，会在气氛冷下来的时候第一个说话。你把「让大家舒服」当成自己的责任，也因此常常累到自己。',
+    traits: [
+      '关系导向，主动维系每一段人情',
+      '情绪外放，开心不开心都写在脸上',
+      '在意别人的评价，最怕被讨厌'
+    ],
+    strengths: [
+      '张罗事情、组织活动的能力一流',
+      '共情强，能照顾到每个人的感受',
+      '忠诚，对朋友掏心掏肺',
+      '执行力好，说做就做'
+    ],
+    blind: [
+      '太在意别人怎么看，容易委屈自己',
+      '付出没回应时会很受伤',
+      '有时热心过头，替别人做了决定'
+    ],
+    love: '你谈恋爱是奔着「一起生活」去的，细节拉满。但要记得：你不是对方的妈妈，不用什么都管。',
+    work: '销售、客服、HR、活动策划、教育——和人打交道的位置。你在有温度的团队里会发光。',
+    match: ['ISFP', 'ISTP'],
+    grow: [
+      '把「他是不是不喜欢我」换成「他可能只是忙」',
+      '允许自己有一次不回消息'
+    ],
+    kw: ['热心', '关系', '敏感', '付出']
+  },
+
+  ISTP: {
+    name: '鉴赏家', en: 'Virtuoso', emoji: '🔧', group: '探险家',
+    accent: ['#334155', '#66798F'],
+    tag: '动手比说话快',
+    quote: '「别解释了，拆开看看就知道了。」',
+    summary: '你话不多，但手很稳。遇到问题你第一反应不是讨论，是上手试试。你讨厌空谈和被管，喜欢一个人把事情搞定，然后轻描淡写地说一句「好了」。',
+    traits: [
+      '动手能力强，总想弄明白「这东西怎么运作」',
+      '情绪稳定，遇事不慌',
+      '讨厌被安排，喜欢自己掌控节奏'
+    ],
+    strengths: [
+      '解决实际问题的能力极强',
+      '冷静，危机时反而最清醒',
+      '学技术快，一摸就会',
+      '不废话，效率高'
+    ],
+    blind: [
+      '不太表达情绪，容易让亲近的人觉得被忽视',
+      '对长期规划没兴趣，走一步看一步',
+      '嫌麻烦，容易半途放弃'
+    ],
+    love: '你不会说甜话，但会默默把对方的问题修好。你需要一个不黏人、也理解你需要空间的人。',
+    work: '技术、工程、机械、运动、手艺——能动手、能看见结果的工作。坐办公室开会会让你浑身难受。',
+    match: ['ESFJ', 'ESTJ'],
+    grow: [
+      '偶尔把「我在想什么」说出来，别人才不会猜错',
+      '给长期目标留一点耐心'
+    ],
+    kw: ['动手', '冷静', '自由', '务实']
+  },
+
+  ISFP: {
+    name: '探险家', en: 'Adventurer', emoji: '🎨', group: '探险家',
+    accent: ['#3C556C', '#63849F'],
+    tag: '活在自己的节奏里',
+    quote: '「我不想赢，我只想舒服地活着。」',
+    summary: '你温柔、随性，对美有天然的敏感。你不喜欢争，也不喜欢被催，你有自己的节奏——别人很难推动你，也很难真正改变你。',
+    traits: [
+      '审美在线，对色彩、质感、氛围敏感',
+      '不喜欢冲突，遇到争执会先退',
+      '活在当下，不太规划很远的事'
+    ],
+    strengths: [
+      '感受力强，适合创作与审美相关的事',
+      '温和，不给人压力',
+      '忠于自己，不随波逐流',
+      '手巧，学具体技艺很快'
+    ],
+    blind: [
+      '不擅长表达需求，容易被忽略',
+      '拖延，讨厌被安排但又没什么计划',
+      '遇到冲突就逃，问题容易积压'
+    ],
+    love: '你的爱安静又具体：一起吃饭、一起散步、一起发呆。你需要一个不催你、也不逼你改变的人。',
+    work: '设计、摄影、手作、烘焙、美容、宠物——和美、和手感相关的工作。强规则的环境会让你窒息。',
+    match: ['ENFJ', 'ESFJ'],
+    grow: [
+      '把「随便」换成「我想要这个」',
+      '小事上也练习表达一次不满'
+    ],
+    kw: ['随性', '审美', '温和', '慢']
+  },
+
+  ESTP: {
+    name: '企业家', en: 'Entrepreneur', emoji: '🚀', group: '探险家',
+    accent: ['#1E4759', '#3F7590'],
+    tag: '先干了再说',
+    quote: '「想那么多干嘛，试一下不就知道了。」',
+    summary: '你反应快、胆子大，是那种在饭桌上能把气氛拉满、在关键时刻敢第一个上的人。你不喜欢纸上谈兵，你相信真实世界里试出来的经验。',
+    traits: [
+      '行动力强，想到就做',
+      '临场反应快，不怕突发状况',
+      '讨厌规矩和等待，喜欢即时反馈'
+    ],
+    strengths: [
+      '抓机会的能力强，敢冒险',
+      '情商高，会看场合说话',
+      '抗压，越刺激越兴奋',
+      '动手快，学什么都快'
+    ],
+    blind: [
+      '冲动，容易先做后想',
+      '对长期的事没耐心',
+      '说话不过脑，容易得罪人'
+    ],
+    love: '你追人的时候热烈直接，但热度来得快去得也快。你需要一个既跟得上你节奏、又能让你愿意停下来的人。',
+    work: '销售、创业、市场、运动、危机处理——需要快速反应和现场感的位置。坐班写文档会让你疯。',
+    match: ['ISFJ', 'ISTJ'],
+    grow: [
+      '做决定前多等 10 秒',
+      '给一件事留出「做完」的耐心'
+    ],
+    kw: ['行动', '大胆', '临场', '冲动']
+  },
+
+  ESFP: {
+    name: '表演者', en: 'Entertainer', emoji: '🎤', group: '探险家',
+    accent: ['#245E80', '#4689AC'],
+    tag: '你把日子过成了现场',
+    quote: '「开心是一天，不开心也是一天，那我选开心。」',
+    summary: '你天生有舞台感：会穿、会玩、会调动气氛。你活在当下，情绪来得快也去得快，你不喜欢沉重的计划，你喜欢此刻就开心。',
+    traits: [
+      '感染力强，走到哪都是气氛中心',
+      '喜欢新鲜和刺激，最怕无聊',
+      '情绪直接，藏不住'
+    ],
+    strengths: [
+      '社交天赋，几乎不会冷场',
+      '共情直接，能让人立刻放松',
+      '审美与表现力强',
+      '适应力好，随遇而安'
+    ],
+    blind: [
+      '花钱和情绪都容易冲动',
+      '不喜欢规划，长期目标容易断',
+      '遇到沉重的话题会本能回避'
+    ],
+    love: '你恋爱时热烈又浪漫，很会制造惊喜。但关系不只有开心，也要能一起面对难的部分。',
+    work: '表演、销售、直播、活动、餐饮、美妆——需要表现力和人际互动的位置。',
+    match: ['ISTJ', 'ISFJ'],
+    grow: [
+      '每月存一笔钱，留给未来的自己',
+      '难过的时候别急着用热闹盖过去'
+    ],
+    kw: ['快乐', '表现力', '当下', '冲动']
+  },
+
+};
+
+</script>
+<script>
+/* 计分逻辑（纯函数，不碰 DOM，可单独测试） */
+window.MBTI_SCORE = (function () {
+  'use strict';
+
+  function clamp(n, min, max) { return Math.max(min, Math.min(max, n)); }
+
+  // answers: 长度与题库一致，取值 1..5（1 非常不同意 → 5 非常同意）
+  function compute(answers) {
+    var axes = window.MBTI_AXES;
+    var qs = window.MBTI_QUESTIONS;
+    var dims = [];
+    var code = '';
+
+    axes.forEach(function (ax) {
+      var raw = 0, count = 0;
+      qs.forEach(function (q, i) {
+        if (q.dim !== ax.key) return;
+        count++;
+        var v = answers[i];
+        if (v == null) v = 3;
+        raw += q.dir * (v - 3);
+      });
+      var maxAbs = 2 * count;
+      var pctA = Math.round(50 + (raw / maxAbs) * 46);
+      pctA = clamp(pctA, 4, 96);
+      var pctB = 100 - pctA;
+      var isA = pctA >= 50;
+      var gap = Math.abs(pctA - 50);
+      var level = gap < 6 ? '几乎平衡' : gap < 15 ? '轻微' : gap < 30 ? '明显' : '非常明显';
+
+      code += isA ? ax.a : ax.b;
+      dims.push({
+        key: ax.key,
+        a: ax.a, b: ax.b,
+        aName: ax.aName, bName: ax.bName,
+        aDesc: ax.aDesc, bDesc: ax.bDesc,
+        aTag: ax.aTag, bTag: ax.bTag,
+        aPct: pctA, bPct: pctB,
+        letter: isA ? ax.a : ax.b,
+        name: isA ? ax.aName : ax.bName,
+        pct: isA ? pctA : pctB,
+        aFirst: isA,
+        level: level
+      });
+    });
+
+    return { code: code, dims: dims, at: Date.now() };
+  }
+
+  // 一句话总结四个维度，用于结果页顶部
+  function summaryLine(dims) {
+    var top = dims.slice().sort(function (x, y) { return Math.abs(y.aPct - 50) - Math.abs(x.aPct - 50); })[0];
+    return '最鲜明的倾向：' + top.name + ' ' + top.pct + '% · ' + top.level;
+  }
+
+  return { compute: compute, summaryLine: summaryLine };
+})();
+
+</script>
+<script>
+/* 离线解锁码：MBTI-XXXX-XXXX-XXXX
+   前 8 位是随机序号，后 4 位由密钥派生的校验位。
+   改了 CONFIG.secret 之后，旧码全部失效，需要用 tools/keygen.mjs 重新生成。
+   注意：这是「防随手转发」级别，不是强版权保护（密钥在前端）。
+*/
+window.MBTI_LICENSE = (function () {
+  'use strict';
+
+  var ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // 32 位，去掉 I L O U
+
+  function hash(str) {
+    var h = 0x811c9dc5;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  // 把数字按 base32 写成定长字符串（取低位）
+  function b32(n, len) {
+    var out = '';
+    for (var i = 0; i < len; i++) {
+      out = ALPHABET.charAt(n & 31) + out;
+      n = Math.floor(n / 32);
+    }
+    return out;
+  }
+
+  // 容错：小写、空格、多打的横线、把 O 看成 0、把 I/L 看成 1
+  function norm(input) {
+    return String(input == null ? '' : input)
+      .toUpperCase()
+      .replace(/[^0-9A-Z]/g, '')
+      .replace(/O/g, '0')
+      .replace(/[IL]/g, '1')
+      .replace(/U/g, 'V');
+  }
+
+  function expected(serial, secret) {
+    return b32(hash(secret + '|' + serial), 4);
+  }
+
+  function check(code, secret) {
+    var c = norm(code);
+    if (c.length !== 12) return false;
+    var serial = c.slice(0, 8);
+    var tail = c.slice(8);
+    for (var i = 0; i < tail.length; i++) {
+      if (ALPHABET.indexOf(tail.charAt(i)) < 0) return false;
+    }
+    return expected(serial, secret) === tail;
+  }
+
+  function format(code) {
+    var c = norm(code);
+    if (c.length !== 12) return c;
+    return c.slice(0, 4) + '-' + c.slice(4, 8) + '-' + c.slice(8, 12);
+  }
+
+  // 售卖端用：生成一个合法码（序号可自定义，方便对账）
+  function make(secret, serial) {
+    var s = serial ? norm(serial) : '';
+    if (s.length !== 8) s = b32(Math.floor(Math.random() * 0xffffffff), 8);
+    return format(s + expected(s, secret));
+  }
+
+  function randomSerial() {
+    var bytes = [];
+    if (window.crypto && window.crypto.getRandomValues) {
+      var buf = new Uint8Array(5);
+      window.crypto.getRandomValues(buf);
+      for (var i = 0; i < buf.length; i++) bytes.push(buf[i]);
+    } else {
+      for (var j = 0; j < 5; j++) bytes.push(Math.floor(Math.random() * 256));
+    }
+    var n = 0;
+    for (var k = 0; k < bytes.length; k++) n = (n * 251 + bytes[k]) % 0xffffffff;
+    return b32(n, 8);
+  }
+
+  return { check: check, format: format, make: make, norm: norm, randomSerial: randomSerial, ALPHABET: ALPHABET };
+})();
+
+</script>
+<script>
+/* 主逻辑：路由 / 答题 / 报告 / 海报 / 解锁 */
+(function () {
+  'use strict';
+
+  var W = window;
+
+  /* ============ 配置在 assets/config.js ============ */
+  var CONFIG = W.MBTI_CONFIG || {};
+  CONFIG.total = CONFIG.total || 32;
+  CONFIG.unlockMode = CONFIG.unlockMode || 'code';
+
+  var TYPES = W.MBTI_TYPES;
+  var QUESTIONS = W.MBTI_QUESTIONS;
+  var SCALE = W.MBTI_SCALE;
+  var AXES = W.MBTI_AXES;
+  var SCORE = W.MBTI_SCORE;
+  var LICENSE = W.MBTI_LICENSE;
+
+  var KEY = 'mbti.v1';
+  var $ = function (s, root) { return (root || document).querySelector(s); };
+  var state = { answers: [], idx: 0, result: null, unlocked: false, code: '', busy: false };
+  var loadingTimer = null;
+  var advanceTimer = null;
+  var ADVANCE_DELAY = 420; // 选中后自动跳下一题的延迟（毫秒）
+
+  /* ============ 小工具 ============ */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function grad(t) { return 'linear-gradient(135deg,' + t.accent[0] + ' 0%,' + t.accent[1] + ' 100%)'; }
+  function axisLabel(key) {
+    return { EI: '能量来源', SN: '信息接收', TF: '决策方式', JP: '生活节奏' }[key] || key;
+  }
+  function toast(msg) {
+    var old = $('.toast');
+    if (old) old.remove();
+    var d = document.createElement('div');
+    d.className = 'toast';
+    d.textContent = msg;
+    document.body.appendChild(d);
+    setTimeout(function () { d.remove(); }, 2000);
+  }
+
+  /* ============ 存储 ============ */
+  function persist() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        answers: state.answers, idx: state.idx, result: state.result,
+        unlocked: state.unlocked, code: state.code, at: Date.now()
+      }));
+    } catch (e) { /* 隐私模式忽略 */ }
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var d = JSON.parse(raw);
+      if (d.result && TYPES[d.result.code] && d.result.dims) state.result = d.result;
+      if (Array.isArray(d.answers) && d.answers.length === QUESTIONS.length) {
+        state.answers = d.answers;
+        state.idx = Math.min(Math.max(0, d.idx | 0), QUESTIONS.length - 1);
+      }
+      state.unlocked = !!d.unlocked;
+      state.code = d.code || '';
+    } catch (e) { /* 损坏就忽略 */ }
+  }
+
+  /* ============ 视图切换 ============ */
+  var VIEWS = ['home', 'quiz', 'loading', 'result', 'types', 'type'];
+  function show(name) {
+    VIEWS.forEach(function (v) {
+      var n = $('#v-' + v);
+      if (n) n.hidden = v !== name;
+    });
+    var active = $('#v-' + name);
+    if (active) active.style.animation = 'none';
+    void (active && active.offsetHeight);
+    if (active) active.style.animation = '';
+    window.scrollTo(0, 0);
+    document.body.style.overflow = '';
+  }
+
+  /* ============ 首页 ============ */
+  function renderHome() {
+    var fan = [$('#fan1'), $('#fan2'), $('#fan3')];
+    ['ENTP', 'INTJ', 'ENFP'].forEach(function (code, i) {
+      var t = TYPES[code];
+      if (!fan[i]) return;
+      fan[i].style.background = grad(t);
+      fan[i].innerHTML = '<span>' + t.emoji + '</span><div><b>' + code + '</b><small>' + t.name + '</small></div>';
+    });
+
+    var startBtn = $('#startBtn');
+    var answered = state.answers.filter(function (v) { return v != null; }).length;
+    startBtn.textContent = answered > 0 && answered < CONFIG.total ? '继续答题（' + answered + '/' + CONFIG.total + '）' : '开始测试';
+
+    var box = $('#recallBox');
+    if (state.result) {
+      var t = TYPES[state.result.code];
+      box.hidden = false;
+      box.innerHTML = '<button class="recall" id="recallBtn">' +
+        '<span class="swatch" style="background:' + grad(t) + '">' + t.emoji + '</span>' +
+        '<span class="txt">上次测出<b>' + esc(t.name) + ' · ' + state.result.code + '</b></span>' +
+        '<span class="arrow">›</span></button>';
+      $('#recallBtn').addEventListener('click', function () { renderResult(); show('result'); });
+    } else {
+      box.hidden = true;
+      box.innerHTML = '';
+    }
+  }
+
+  /* ============ 答题 ============ */
+  function startQuiz(resume) {
+    clearAdvance();
+    if (!resume) {
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.idx = 0;
+    }
+    if (!state.answers.length) state.answers = new Array(QUESTIONS.length).fill(null);
+    state.busy = false;
+    renderQuestion();
+    show('quiz');
+  }
+
+  function renderQuestion() {
+    var i = state.idx;
+    var q = QUESTIONS[i];
+    if (!q) return;
+    $('#qText').textContent = q.text;
+    $('#qIndex').textContent = 'QUESTION ' + (i + 1 < 10 ? '0' : '') + (i + 1);
+    $('#count').textContent = (i + 1) + ' / ' + QUESTIONS.length;
+    $('#bar').style.width = ((i + 1) / QUESTIONS.length * 100).toFixed(1) + '%';
+
+    var cur = state.answers[i];
+    var html = '';
+    for (var v = 1; v <= 5; v++) {
+      var on = cur === v;
+      html += '<button class="ax' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-v="' + v + '" type="button">' +
+        '<span class="dot"></span><span class="lb">' + SCALE[v - 1] + '</span></button>';
+    }
+    $('#opts').innerHTML = html;
+    $('#opts').querySelectorAll('.ax').forEach(function (btn) {
+      btn.addEventListener('click', function () { answer(parseInt(btn.dataset.v, 10), i); });
+    });
+
+    paintAxis(cur);
+    $('#prevBtn').disabled = i === 0;
+    $('#nextBtn').textContent = i === QUESTIONS.length - 1 ? '查看结果' : '下一题';
+    setNextReady(cur != null);
+    clearErr();
+  }
+
+  // 数轴：从中点「说不好」向两侧点亮到已选那一点
+  function paintAxis(v) {
+    var fill = $('#axisFill');
+    var hint = $('#axisHint');
+    if (fill) {
+      var pos = v ? (v - 1) * 25 : 50; // 选中点在轴上的位置（0 / 25 / 50 / 75 / 100）
+      fill.style.left = Math.min(pos, 50) + '%';
+      fill.style.width = Math.abs(pos - 50) + '%';
+    }
+    if (!hint) return;
+    if (v) {
+      hint.textContent = '你选的是「' + SCALE[v - 1] + '」';
+      hint.classList.add('on');
+    } else {
+      hint.textContent = '点一下数轴，选出你的程度';
+      hint.classList.remove('on');
+    }
+  }
+
+  function setNextReady(ready) {
+    var b = $('#nextBtn');
+    if (!b) return;
+    b.classList.toggle('is-idle', !ready);
+    b.setAttribute('aria-disabled', ready ? 'false' : 'true');
+  }
+
+  function showErr(msg) {
+    var el = $('#quizErr');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('show');
+    void el.offsetWidth;
+    el.classList.add('show');
+    var axis = $('.axis');
+    if (axis) {
+      axis.style.animation = 'none';
+      void axis.offsetWidth;
+      axis.style.animation = 'shake 0.4s';
+    }
+    var hint = $('#axisHint');
+    if (hint) hint.classList.add('dim');
+    if (navigator.vibrate) navigator.vibrate(25);
+  }
+
+  function clearErr() {
+    var el = $('#quizErr');
+    if (el) { el.classList.remove('show'); el.textContent = ''; }
+    var hint = $('#axisHint');
+    if (hint) hint.classList.remove('dim');
+  }
+
+  function clearAdvance() {
+    if (advanceTimer) {
+      clearTimeout(advanceTimer);
+      advanceTimer = null;
+    }
+  }
+
+  function answer(v, idx) {
+    if (state.busy) return;
+    if (idx != null && idx !== state.idx) return; // 防止自动跳题后误点到下一题
+    state.answers[state.idx] = v;
+    $('#opts').querySelectorAll('.ax').forEach(function (b) {
+      var on = parseInt(b.dataset.v, 10) === v;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    paintAxis(v);
+    clearErr();
+    setNextReady(true);
+    persist();
+
+    // 答完自动跳下一题；最后一题不自动提交，留给「查看结果」
+    clearAdvance();
+    if (state.idx < QUESTIONS.length - 1) {
+      advanceTimer = setTimeout(function () {
+        advanceTimer = null;
+        state.idx++;
+        renderQuestion();
+        persist();
+      }, ADVANCE_DELAY);
+    }
+  }
+
+  function nextStep() {
+    if (state.busy) return;
+    clearAdvance();
+    if (state.answers[state.idx] == null) {
+      showErr('这一题还没选哦，选完才能继续');
+      return;
+    }
+    if (state.idx >= QUESTIONS.length - 1) {
+      state.busy = true;
+      finish();
+      return;
+    }
+    state.idx++;
+    renderQuestion();
+    persist();
+  }
+
+  function prevStep() {
+    if (state.busy) return;
+    clearAdvance();
+    if (state.idx <= 0) return;
+    state.idx--;
+    renderQuestion();
+    persist();
+  }
+
+  function exitQuiz() {
+    clearAdvance();
+    confirmSheet('要退出测试吗？', '答题进度会保留，下次可以接着做。', '退出', function () {
+      renderHome();
+      show('home');
+    });
+  }
+
+  function finish() {
+    clearAdvance();
+    var texts = [
+      '正在读取你的 32 个回答…',
+      '在四个维度上定位你的坐标…',
+      '正在匹配 16 型人格…',
+      '快好了，正在写你的报告…'
+    ];
+    var k = 0;
+    $('#loadingTxt').textContent = texts[0];
+    show('loading');
+    loadingTimer = setInterval(function () {
+      k = (k + 1) % texts.length;
+      $('#loadingTxt').textContent = texts[k];
+    }, 520);
+
+    var result = SCORE.compute(state.answers);
+    state.result = result;
+    state.answers = new Array(QUESTIONS.length).fill(null);
+    state.idx = 0;
+    persist();
+
+    setTimeout(function () {
+      clearInterval(loadingTimer);
+      renderResult();
+      show('result');
+      var hero = $('#resHero');
+      if (hero) hero.style.animation = 'pop .5s cubic-bezier(.2,.8,.2,1) both';
+    }, 1600);
+  }
+
+  /* ============ 结果页 ============ */
+  function dimsHtml(dims) {
+    return '<div class="card dims">' + dims.map(function (d) {
+      return '<div class="dim">' +
+        '<div class="dim-h"><span>' + axisLabel(d.key) + '</span><b>' + d.name + ' ' + d.pct + '%</b></div>' +
+        '<div class="dim-track">' +
+          '<i class="sa' + (d.aFirst ? ' on' : '') + '" style="width:' + d.aPct + '%"></i>' +
+          '<i class="sb' + (d.aFirst ? '' : ' on') + '" style="width:' + d.bPct + '%"></i>' +
+        '</div>' +
+        '<div class="dim-l">' +
+          '<span class="' + (d.aFirst ? 'on' : '') + '">' + d.a + ' ' + d.aName + ' ' + d.aPct + '%</span>' +
+          '<span class="' + (d.aFirst ? '' : 'on') + '">' + d.b + ' ' + d.bName + ' ' + d.bPct + '%</span>' +
+        '</div>' +
+      '</div>';
+    }).join('') + '</div>';
+  }
+
+  function ticks(list, cls) {
+    return '<ul class="ticks ' + (cls || '') + '">' + list.map(function (t) {
+      return '<li>' + esc(t) + '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function matchesHtml(match) {
+    return '<div class="match-row">' + match.map(function (c) {
+      var m = TYPES[c];
+      if (!m) return '';
+      return '<button class="match" data-type="' + c + '" style="background:' + grad(m) + '">' +
+        '<span class="emoji">' + m.emoji + '</span>' +
+        '<span><b>' + c + '</b><small>' + esc(m.name) + '</small></span></button>';
+    }).join('') + '</div>';
+  }
+
+  function fullReportHtml(t) {
+    return '<div class="sec-title">完整报告</div>' +
+      '<div class="card"><h3>你的三个特质</h3>' + ticks(t.traits, 'nums') + '</div>' +
+      '<div class="card"><h3>你的优势</h3>' + ticks(t.strengths) + '</div>' +
+      '<div class="card"><h3>容易踩的坑</h3>' + ticks(t.blind, 'warn') + '</div>' +
+      '<div class="card"><h3>恋爱与社交</h3><p>' + esc(t.love) + '</p></div>' +
+      '<div class="card"><h3>职场与学习</h3><p>' + esc(t.work) + '</p></div>' +
+      '<div class="card"><h3>和你最合拍</h3><p style="margin-bottom:12px">互补的人最省力：你能补上对方的盲区，对方能接住你的短板。</p>' + matchesHtml(t.match) + '</div>' +
+      '<div class="card"><h3>给你的成长建议</h3>' + ticks(t.grow, 'nums') + '</div>';
+  }
+
+  function lockHtml(t) {
+    var teaser = t.strengths.concat(t.blind).join(' ');
+    return '<div class="sec-title">完整报告</div>' +
+      '<div class="lock-card">' +
+        '<div class="lock-head">完整版报告 <span class="pill">¥' + esc(CONFIG.price) + '</span></div>' +
+        '<div class="lock-body">' + esc(teaser) + '</div>' +
+        '<div class="lock-fade"><button class="lock-cta" id="unlockBtn">🔓 解锁完整报告</button></div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:10px"><p style="font-size:12.5px;color:#9A8FA6">包含：三个特质 · 优势 · 容易踩的坑 · 恋爱与社交 · 职场与学习 · 合拍类型 · 成长建议</p></div>';
+  }
+
+  function renderResult() {
+    var r = state.result;
+    if (!r) return;
+    var t = TYPES[r.code];
+    var root = $('#resultRoot');
+    var isFree = CONFIG.unlockMode === 'free';
+    var unlocked = isFree || state.unlocked;
+
+    var html =
+      '<div class="res-hero" id="resHero" style="background:' + grad(t) + '">' +
+        '<div class="res-kicker">YOUR TYPE · 你的结果</div>' +
+        '<div class="res-code">' + r.code + '</div>' +
+        '<div class="res-name"><span class="emoji">' + t.emoji + '</span>' + esc(t.name) + '<span class="res-en">' + esc(t.en) + '</span></div>' +
+        '<div class="res-tag">' + esc(t.tag) + '</div>' +
+        '<div class="res-quote">' + esc(t.quote) + '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+        t.kw.map(function (k) { return '<span class="chip">#' + esc(k) + '</span>'; }).join('') +
+      '</div>' +
+      dimsHtml(r.dims) +
+      '<div class="card"><h3>性格速写</h3><p>' + esc(t.summary) + '</p></div>' +
+      (unlocked ? fullReportHtml(t) : lockHtml(t)) +
+      '<div class="actions">' +
+        '<button class="btn btn-primary" id="posterBtn">生成分享海报</button>' +
+        '<div class="row">' +
+          '<button class="btn btn-plain" id="againBtn">再测一次</button>' +
+          '<button class="btn btn-plain" id="allTypesBtn">16 型图鉴</button>' +
+        '</div>' +
+      '</div>' +
+      '<p class="foot">本测试为趣味人格测试，基于 MBTI 理论改编，'+ CONFIG.total +' 道题 · 结果仅供参考，不构成心理诊断。<br>© ' + esc(CONFIG.brand) + '</p>';
+
+    root.innerHTML = html;
+
+    $('#posterBtn').addEventListener('click', function () { openPoster(); });
+    $('#againBtn').addEventListener('click', function () {
+      state.answers = new Array(QUESTIONS.length).fill(null);
+      state.idx = 0;
+      persist();
+      startQuiz(false);
+    });
+    $('#allTypesBtn').addEventListener('click', function () { renderTypes(); show('types'); });
+    var ub = $('#unlockBtn');
+    if (ub) ub.addEventListener('click', openUnlock);
+    root.querySelectorAll('[data-type]').forEach(function (b) {
+      b.addEventListener('click', function () { openType(b.dataset.type); });
+    });
+  }
+
+  /* ============ 16 型图鉴 ============ */
+  var ORDER = ['INTJ', 'INTP', 'ENTJ', 'ENTP', 'INFJ', 'INFP', 'ENFJ', 'ENFP',
+    'ISTJ', 'ISFJ', 'ESTJ', 'ESFJ', 'ISTP', 'ISFP', 'ESTP', 'ESFP'];
+
+  function renderTypes() {
+    var root = $('#typesGrid');
+    root.innerHTML = ORDER.map(function (c) {
+      var t = TYPES[c];
+      return '<button class="tcard" data-type="' + c + '">' +
+        '<span class="bar" style="background:' + grad(t) + '"></span>' +
+        '<span class="em">' + t.emoji + '</span>' +
+        '<span class="code">' + c + '</span>' +
+        '<span class="nm">' + esc(t.name) + ' · ' + esc(t.group) + '</span>' +
+        '<span class="tg">' + esc(t.tag) + '</span>' +
+      '</button>';
+    }).join('');
+    root.querySelectorAll('[data-type]').forEach(function (b) {
+      b.addEventListener('click', function () { openType(b.dataset.type); });
+    });
+  }
+
+  function openType(code) {
+    var t = TYPES[code];
+    if (!t) return;
+    var mine = state.result && state.result.code === code;
+    var root = $('#typeRoot');
+    root.innerHTML =
+      '<div class="page-head"><button class="icon-btn" id="typeBack" aria-label="返回">‹</button><h2>' + code + ' · ' + esc(t.name) + '</h2></div>' +
+      '<div class="res-hero" style="background:' + grad(t) + '">' +
+        '<div class="res-kicker">' + esc(t.group) + ' · ' + esc(t.en) + '</div>' +
+        '<div class="res-code">' + code + '</div>' +
+        '<div class="res-name"><span class="emoji">' + t.emoji + '</span>' + esc(t.name) + '</div>' +
+        '<div class="res-tag">' + esc(t.tag) + '</div>' +
+        '<div class="res-quote">' + esc(t.quote) + '</div>' +
+      '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' +
+        t.kw.map(function (k) { return '<span class="chip">#' + esc(k) + '</span>'; }).join('') +
+      '</div>' +
+      '<div class="card"><h3>性格速写</h3><p>' + esc(t.summary) + '</p></div>' +
+      fullReportHtml(t) +
+      (mine ? '' : '<div class="actions"><button class="btn btn-primary" id="typeTest">测测我是哪一种</button></div>') +
+      '<p class="foot">' + esc(CONFIG.brand) + ' · 仅供参考，不构成心理诊断。</p>';
+
+    $('#typeBack').addEventListener('click', function () { renderTypes(); show('types'); });
+    var tt = $('#typeTest');
+    if (tt) tt.addEventListener('click', function () { startQuiz(false); });
+    root.querySelectorAll('[data-type]').forEach(function (b) {
+      b.addEventListener('click', function () { openType(b.dataset.type); });
+    });
+    show('type');
+  }
+
+  /* ============ 弹层 ============ */
+  function openSheet(inner, opts) {
+    opts = opts || {};
+    var mask = document.createElement('div');
+    mask.className = 'mask';
+    mask.innerHTML = '<div class="sheet"><div class="sheet-grab"></div>' + inner + '</div>';
+    document.body.appendChild(mask);
+    document.body.style.overflow = 'hidden';
+    mask.addEventListener('click', function (e) {
+      if (e.target === mask && !opts.sticky) closeSheet();
+    });
+    return mask;
+  }
+  function closeSheet() {
+    var m = $('.mask');
+    if (m) m.remove();
+    document.body.style.overflow = '';
+  }
+
+  function confirmSheet(title, text, okText, onOk) {
+    var m = openSheet(
+      '<h3>' + esc(title) + '</h3><p class="sub">' + esc(text) + '</p>' +
+      '<button class="btn btn-primary" id="cfOk">' + esc(okText) + '</button>' +
+      '<button class="btn btn-ghost" id="cfNo">继续答题</button>'
+    );
+    $('#cfNo', m).addEventListener('click', closeSheet);
+    $('#cfOk', m).addEventListener('click', function () { closeSheet(); onOk(); });
+  }
+
+  /* ============ 解锁 ============ */
+  function openUnlock() {
+    if (CONFIG.unlockMode === 'free') return;
+    var m = openSheet(
+      '<h3>解锁完整报告</h3>' +
+      '<p class="sub">把「你为什么会这样」讲清楚：优势、盲点、恋爱、职场、合拍类型，一次看完。</p>' +
+      '<div class="price-row"><div class="num"><small>¥</small>' + esc(CONFIG.price) + '</div>' +
+        '<div class="txt">一次付费，永久解锁<br>付款后自动发送解锁码</div></div>' +
+      '<input class="code-input" id="codeInput" inputmode="text" autocomplete="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX" aria-label="解锁码">' +
+      '<p class="err" id="codeErr"></p>' +
+      '<button class="btn btn-primary" id="codeOk">解锁</button>' +
+      '<button class="btn btn-ghost" id="howBuy">还没买？看看怎么获取</button>'
+    );
+    var input = $('#codeInput', m);
+    setTimeout(function () { input.focus(); }, 260);
+
+    input.addEventListener('input', function () {
+      var raw = input.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 12);
+      input.value = raw.replace(/(.{4})(?=.)/g, '$1-');
+      input.classList.remove('bad');
+      $('#codeErr', m).textContent = '';
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') tryUnlock();
+    });
+    $('#howBuy', m).addEventListener('click', function () { toast(CONFIG.buyHint); });
+    $('#codeOk', m).addEventListener('click', tryUnlock);
+
+    function tryUnlock() {
+      var val = input.value;
+      if (!val.trim()) { fail('请输入解锁码'); return; }
+      if (!LICENSE.check(val, CONFIG.secret)) { fail('这个码不对，检查一下有没有输错'); return; }
+      state.unlocked = true;
+      state.code = LICENSE.format(val);
+      persist();
+      closeSheet();
+      renderResult();
+      show('result');
+      toast('解锁成功，往下滑查看完整报告');
+    }
+    function fail(msg) {
+      $('#codeErr', m).textContent = msg;
+      input.classList.remove('bad');
+      void input.offsetWidth;
+      input.classList.add('bad');
+      if (navigator.vibrate) navigator.vibrate(30);
+    }
+  }
+
+  /* ============ 海报 ============ */
+  var SANS = '"PingFang SC","HarmonyOS Sans SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
+
+  function drawPoster(result) {
+    var t = TYPES[result.code];
+    var Wd = 1080, Hh = 1440;
+    var cv = document.createElement('canvas');
+    cv.width = Wd; cv.height = Hh;
+    var g = cv.getContext('2d');
+
+    var lg = g.createLinearGradient(0, 0, Wd, Hh);
+    lg.addColorStop(0, t.accent[0]);
+    lg.addColorStop(1, t.accent[1]);
+    g.fillStyle = lg;
+    g.fillRect(0, 0, Wd, Hh);
+
+    glow(g, 940, -80, 640, 'rgba(255,255,255,0.22)');
+    glow(g, 40, Hh + 60, 600, 'rgba(0,0,0,0.20)');
+    glow(g, 820, 820, 360, 'rgba(255,255,255,0.10)');
+
+    function font(w, s) { return w + ' ' + s + 'px ' + SANS; }
+
+    // 顶部标题
+    g.textAlign = 'left';
+    g.fillStyle = 'rgba(255,255,255,0.78)';
+    g.font = font(600, 30);
+    g.fillText('MBTI · 16 型人格测试', 88, 128);
+
+    g.textAlign = 'right';
+    g.font = font(600, 30);
+    g.fillStyle = 'rgba(255,255,255,0.62)';
+    g.fillText(t.group, 992, 128);
+
+    // 四个字母
+    var code = result.code;
+    var size = 260;
+    var widths = [], total = 0;
+    g.font = font(900, size);
+    for (var i = 0; i < code.length; i++) {
+      var w = g.measureText(code.charAt(i)).width + 10;
+      widths.push(w);
+      total += w;
+    }
+    var x = (Wd - total) / 2;
+    for (i = 0; i < code.length; i++) {
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(255,255,255,' + (1 - i * 0.05).toFixed(2) + ')';
+      g.fillText(code.charAt(i), x, 540);
+      x += widths[i];
+    }
+
+    g.textAlign = 'center';
+    g.fillStyle = '#fff';
+    g.font = font(800, 84);
+    g.fillText(t.name, Wd / 2, 668);
+    g.fillStyle = 'rgba(255,255,255,0.84)';
+    g.font = font(500, 34);
+    g.fillText(t.tag, Wd / 2, 728);
+
+    // 分割线
+    g.fillStyle = 'rgba(255,255,255,0.26)';
+    g.fillRect(88, 800, 904, 2);
+
+    // 四维
+    var y0 = 860;
+    result.dims.forEach(function (d, idx) {
+      var y = y0 + idx * 96;
+      g.textAlign = 'left';
+      g.fillStyle = 'rgba(255,255,255,0.95)';
+      g.font = font(800, 40);
+      g.fillText(d.letter, 88, y + 8);
+
+      var tx = 168, tw = 720;
+      roundRect(g, tx, y - 7, tw, 14, 7);
+      g.fillStyle = 'rgba(255,255,255,0.22)';
+      g.fill();
+
+      var fw = tw * d.pct / 100;
+      roundRect(g, tx, y - 7, fw, 14, 7);
+      g.fillStyle = 'rgba(255,255,255,0.95)';
+      g.fill();
+
+      g.textAlign = 'right';
+      g.font = font(700, 34);
+      g.fillText(d.pct + '%', 992, y + 12);
+    });
+
+    // 金句
+    g.textAlign = 'left';
+    g.fillStyle = 'rgba(255,255,255,0.86)';
+    g.font = font(500, 40);
+    var lines = wrap(g, t.quote, 904, 2);
+    lines.forEach(function (line, i) {
+      g.fillText(line, 88, 1250 + i * 58);
+    });
+
+    // 页脚
+    g.fillStyle = 'rgba(255,255,255,0.62)';
+    g.font = font(500, 28);
+    g.fillText(CONFIG.brand + ' · 16 型人格测试', 88, 1382);
+    g.textAlign = 'right';
+    g.fillText(CONFIG.handle, 992, 1382);
+
+    return cv;
+  }
+
+  function glow(g, x, y, r, color) {
+    var rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, color);
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg;
+    g.fillRect(0, 0, g.canvas.width, g.canvas.height);
+  }
+
+  function roundRect(g, x, y, w, h, r) {
+    g.beginPath();
+    if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
+  function wrap(g, text, maxWidth, maxLines) {
+    var out = [], line = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      if (g.measureText(line + ch).width > maxWidth) {
+        out.push(line);
+        line = ch;
+        if (out.length === maxLines) break;
+      } else {
+        line += ch;
+      }
+    }
+    if (out.length < maxLines && line) out.push(line);
+    return out;
+  }
+
+  function openPoster() {
+    if (!state.result) return;
+    var cv = drawPoster(state.result);
+    var dataUrl = cv.toDataURL('image/png');
+    var m = openSheet(
+      '<h3 style="text-align:center">你的专属人格卡</h3>' +
+      '<div class="poster-wrap">' +
+        '<img class="poster-img" id="posterImg" alt="MBTI 人格卡">' +
+        '<button class="btn btn-primary" id="posterSave">保存图片</button>' +
+        '<p class="foot" style="margin:0">手机长按图片也能保存 · 发笔记记得打 #MBTI #人格测试</p>' +
+      '</div>',
+      { sticky: true }
+    );
+    $('#posterImg', m).src = dataUrl;
+
+    function fileName() { return 'MBTI-' + state.result.code + '.png'; }
+    $('#posterSave', m).addEventListener('click', function () {
+      cv.toBlob(function (blob) {
+        if (!blob) { toast('保存失败，试试长按图片'); return; }
+        if (navigator.canShare) {
+          try {
+            var file = new File([blob], fileName(), { type: 'image/png' });
+            if (navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: '我的 MBTI 人格卡' }).catch(function () { });
+              return;
+            }
+          } catch (e) { /* 走下载 */ }
+        }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = fileName();
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        toast('已保存到相册 / 下载目录');
+      }, 'image/png');
+    });
+    m.addEventListener('click', function (e) { if (e.target === m) closeSheet(); });
+    var closeBtn = document.createElement('button');
+    closeBtn.className = 'btn btn-ghost';
+    closeBtn.textContent = '关闭';
+    closeBtn.addEventListener('click', closeSheet);
+    $('.poster-wrap', m).appendChild(closeBtn);
+  }
+
+  /* ============ 启动 ============ */
+  function init() {
+    document.querySelectorAll('[data-brand]').forEach(function (n) { n.textContent = CONFIG.brand; });
+    restore();
+    renderHome();
+    show('home');
+
+    $('#startBtn').addEventListener('click', function () {
+      var answered = state.answers.filter(function (v) { return v != null; }).length;
+      if (answered > 0 && answered < CONFIG.total) {
+        state.idx = state.answers.findIndex(function (v) { return v == null; });
+        if (state.idx < 0) state.idx = 0;
+        startQuiz(true);
+      } else {
+        startQuiz(false);
+      }
+    });
+    $('#typesBtn').addEventListener('click', function () { renderTypes(); show('types'); });
+    $('#quizExit').addEventListener('click', exitQuiz);
+    $('#prevBtn').addEventListener('click', prevStep);
+    $('#nextBtn').addEventListener('click', nextStep);
+    $('#typesBack').addEventListener('click', function () { renderHome(); show('home'); });
+
+    document.addEventListener('keydown', function (e) {
+      if ($('#v-quiz').hidden) return;
+      if (/^[1-5]$/.test(e.key)) answer(parseInt(e.key, 10));
+      if (e.key === 'ArrowLeft') prevStep();
+      if (e.key === 'ArrowRight' || e.key === 'Enter') nextStep();
+    });
+  }
+
+  W.MBTI_APP = {
+    state: state, CONFIG: CONFIG, init: init,
+    show: show, renderResult: renderResult, renderTypes: renderTypes,
+    openType: openType, openPoster: openPoster, startQuiz: startQuiz
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+</body>
+</html>
